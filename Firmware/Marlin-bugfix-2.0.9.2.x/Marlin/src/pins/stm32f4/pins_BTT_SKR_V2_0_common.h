@@ -129,7 +129,7 @@
 // Z Probe (when not Z_MIN_PIN)
 //
 #ifndef Z_MIN_PROBE_PIN
-  #define Z_MIN_PROBE_PIN                   PE4
+  #define Z_MIN_PROBE_PIN                   PA0
 #endif
 
 //
@@ -553,3 +553,12 @@
 #define ESP_WIFI_MODULE_RESET_PIN           PC14
 #define ESP_WIFI_MODULE_GPIO0_PIN           PB10
 #define ESP_WIFI_MODULE_GPIO4_PIN           PB11
+
+
+#if NEED_TOUCH_PINS
+  #define TOUCH_CS_PIN               EXP1_06_PIN
+  #define TOUCH_SCK_PIN              EXP2_09_PIN
+  #define TOUCH_MOSI_PIN             EXP2_05_PIN
+  #define TOUCH_MISO_PIN             EXP2_10_PIN
+  #define TOUCH_INT_PIN              EXP1_05_PIN
+#endif
