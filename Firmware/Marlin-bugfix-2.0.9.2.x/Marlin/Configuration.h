@@ -1182,6 +1182,11 @@
 #define BABYSTEPPING
 #define NOZZLE_TO_PROBE_OFFSET { -25.1, -14.2, -24.1 }
 
+// 4Max Pro 2: Z0 is the mechanical switch. Store trigger heights in the
+// bilinear grid and apply the probe Z offset captured at Z home before fade.
+// Re-probe before using leveling when switching between mesh formats.
+#define BILINEAR_RAW_PROBE_HEIGHTS
+
 // Most probes should stay away from the edges of the bed, but
 // with NOZZLE_AS_PROBE this can be negative for a wider probing area.
 #define PROBING_MARGIN 0

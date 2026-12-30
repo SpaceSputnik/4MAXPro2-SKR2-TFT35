@@ -141,7 +141,8 @@ void GcodeSuite::M420() {
 
       // Subtract the given value or the mean from all mesh values
       if (parser.seen('C')) {
-        const float cval = parser.value_float();
+        // Center the nozzle correction while retaining the raw probe height.
+        const float cval = parser.value_float() + TERN0(BILINEAR_RAW_PROBE_HEIGHTS, bilinear_probe_z);
         #if ENABLED(AUTO_BED_LEVELING_UBL)
 
           set_bed_leveling_enabled(false);

@@ -942,6 +942,16 @@ static_assert(Y_MAX_LENGTH >= Y_BED_SIZE, "Movement bounds (Y_MIN_POS, Y_MAX_POS
   #endif
 #endif
 
+#if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+  #if !IS_CARTESIAN || !Z_HOME_TO_MIN || HOMING_Z_WITH_PROBE || !HAS_BED_PROBE || ENABLED(PROBE_MANUALLY)
+    #error "BILINEAR_RAW_PROBE_HEIGHTS needs Cartesian Z-min switch homing and a separate probe."
+  #elif !ALL(AUTO_BED_LEVELING_BILINEAR, BABYSTEP_ZPROBE_OFFSET, BABYSTEP_DISPLAY_TOTAL)
+    #error "Raw probe heights require bilinear leveling, probe-offset babystepping and babystep totals."
+  #elif !BOTH(MIN_SOFTWARE_ENDSTOP_Z, MAX_SOFTWARE_ENDSTOP_Z)
+    #error "Raw probe heights require both Z software endstops."
+  #endif
+#endif
+
 /**
  * Filament Runout needs one or more pins and either SD Support or Auto print start detection
  */

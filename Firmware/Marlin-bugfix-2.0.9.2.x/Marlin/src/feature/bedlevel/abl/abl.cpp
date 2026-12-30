@@ -38,6 +38,9 @@
 xy_pos_t bilinear_grid_spacing, bilinear_start;
 xy_float_t bilinear_grid_factor;
 bed_mesh_t z_values;
+#if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+  float bilinear_probe_z = 0;
+#endif
 
 /**
  * Extrapolate a single point from its neighbors
@@ -345,7 +348,12 @@ float bilinear_z_offset(const xy_pos_t &raw) {
   last_offset = offset;
   //*/
 
-  return offset;
+  #if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+    // The planner fades the combined correction, never the probe length alone.
+    return bilinear_nozzle_height(offset, bilinear_probe_z);
+  #else
+    return offset;
+  #endif
 }
 
 #if IS_CARTESIAN && DISABLED(SEGMENT_LEVELED_MOVES)

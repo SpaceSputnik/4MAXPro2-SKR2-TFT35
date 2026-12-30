@@ -674,6 +674,11 @@ class Planner {
         TERN_(SKEW_CORRECTION, skew(pos));
         if (leveling) apply_leveling(pos);
         TERN_(FWRETRACT, apply_retract(pos));
+        #if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+          // The uncorrected target was checked before mesh compensation.
+          if (leveling_active && axis_was_homed(Z_AXIS) && soft_endstop.enabled())
+            LIMIT(pos.z, soft_endstop.min.z, soft_endstop.max.z);
+        #endif
       }
 
       FORCE_INLINE static void unapply_modifiers(xyze_pos_t &pos, bool leveling=ENABLED(PLANNER_LEVELING)) {

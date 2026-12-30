@@ -2112,6 +2112,12 @@ void set_axis_is_at_home(const AxisEnum axis) {
 
       #else
 
+        #if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+          // Keep the switch at Z0. Live Z already moved the motor, so only
+          // adopt a new mesh offset when homing removes those physical steps.
+          bilinear_probe_z = probe.offset.z;
+        #endif
+
         if (DEBUGGING(LEVELING)) DEBUG_ECHOLNPGM("*** Z HOMED TO ENDSTOP ***");
 
       #endif

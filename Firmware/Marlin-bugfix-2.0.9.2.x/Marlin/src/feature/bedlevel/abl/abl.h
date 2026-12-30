@@ -26,6 +26,10 @@
 extern xy_pos_t bilinear_grid_spacing, bilinear_start;
 extern xy_float_t bilinear_grid_factor;
 extern bed_mesh_t z_values;
+#if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+  #include "probe_height.h"
+  extern float bilinear_probe_z;
+#endif
 float bilinear_z_offset(const xy_pos_t &raw);
 
 void extrapolate_unprobed_bed_level();

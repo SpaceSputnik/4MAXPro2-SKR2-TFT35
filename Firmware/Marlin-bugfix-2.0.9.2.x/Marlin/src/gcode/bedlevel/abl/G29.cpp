@@ -36,6 +36,10 @@
 #include "../../../module/probe.h"
 #include "../../queue.h"
 
+#if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+  #include "../../../feature/babystep.h"
+#endif
+
 #if HAS_PTC
   #include "../../../feature/probe_temp_comp.h"
   #include "../../../module/temperature.h"
@@ -281,7 +285,9 @@ G29_TYPE GcodeSuite::G29() {
         }
 
         const float rz = parser.seenval('Z') ? RAW_Z_POSITION(parser.value_linear_units()) : current_position.z;
-        if (!WITHIN(rz, -10, 10)) {
+        // G29 W and M503 use the grid's own units. Check nozzle clearance.
+        const float check_z = TERN(BILINEAR_RAW_PROBE_HEIGHTS, bilinear_nozzle_height(rz, bilinear_probe_z), rz);
+        if (!WITHIN(check_z, -10, 10)) {
           SERIAL_ERROR_MSG("Bad Z value");
           G29_RETURN(false);
         }
@@ -661,7 +667,14 @@ G29_TYPE GcodeSuite::G29() {
 
           #elif ENABLED(AUTO_BED_LEVELING_BILINEAR)
 
-            const float z = abl.measured_z + abl.Z_offset;
+            #if ENABLED(BILINEAR_RAW_PROBE_HEIGHTS)
+              // probe_at_point added M851. Motor babysteps since Z homing
+              // also shift the reported trigger because they bypass the planner.
+              const float stepped = babystep.axis_total[BS_TOTAL_IND(Z_AXIS)] * planner.mm_per_step[Z_AXIS];
+              const float z = bilinear_trigger_height(abl.measured_z, probe.offset.z, stepped) + abl.Z_offset;
+            #else
+              const float z = abl.measured_z + abl.Z_offset;
+            #endif
             z_values[abl.meshCount.x][abl.meshCount.y] = z;
             TERN_(EXTENSIBLE_UI, ExtUI::onMeshUpdate(abl.meshCount, z));
 
