@@ -600,9 +600,10 @@
     #define DEFAULT_Ki_LIST {   1.08,   1.08 }
     #define DEFAULT_Kd_LIST { 114.00, 114.00 }
   #else
-    #define DEFAULT_Kp 17.13
-    #define DEFAULT_Ki 0.93
-    #define DEFAULT_Kd 78.58
+    // 240 C autotune with part cooling at 76/255 duty, near the bed (2026-12-29).
+    #define DEFAULT_Kp 12.13
+    #define DEFAULT_Ki 0.62
+    #define DEFAULT_Kd 58.97
   #endif
 #endif // PIDTEMP
 

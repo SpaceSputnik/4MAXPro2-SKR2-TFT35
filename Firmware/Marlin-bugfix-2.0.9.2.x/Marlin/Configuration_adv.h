@@ -536,7 +536,12 @@
  * Define one or both of these to override the default 0-255 range.
  */
 //#define FAN_MIN_PWM 50
-//#define FAN_MAX_PWM 128
+// On this 4Max Pro 2 conversion, excessive part cooling can cool the hotend
+// enough to trigger Heating Failed and halt the printer. Limit FAN0 to about
+// 30% physical duty while retaining the full logical M106 / menu speed range.
+// The 100 ms kickstart is also scaled by this cap. The FAN1 heatsink auto fan
+// uses a separate control path and retains full speed above 50 C.
+#define FAN_MAX_PWM 76
 
 /**
  * FAST PWM FAN Settings
